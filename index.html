@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Printers Dashboard (demo)</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0a0d14; --grid: #141d2c; --bar: #0e131e; --panel: #131a28; --panel-2: #182132; --line: #24324a;
+    --text: #e8edf6; --muted: #8492aa; --faint: #5d6b83; --zone: rgba(38, 78, 90, .15); --zone-line: #1f3a45; --street: #1c2839;
+    --ok: #34d058; --warning: #ffab2e; --error: #ff4f4f; --offline: #7d8798; --accent: #4da3ff;
+    --ui: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Roboto, "Noto Sans", Arial, sans-serif;
+    --display: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    --black: #d3d9e6; --cyan: #19b5e6; --magenta: #ec3fa9; --yellow: #f2c417; --other: #7f8da6;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; color: var(--text); font: 400 13.5px/1.5 var(--ui); display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; font-feature-settings: "tnum" 1;
+    background-color: var(--bg); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 48px 48px; }
+  button, input { font: inherit; color: inherit; }
+  header, footer { background: var(--bar); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 10px 18px; }
+  header { border-bottom: 1px solid var(--line); }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; gap: 8px 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand .mark { width: 26px; height: 26px; border-radius: 6px; background: linear-gradient(135deg, #2d7df6, #19b5e6); display: grid; place-items: center; }
+  .brand .mark svg { width: 15px; height: 15px; fill: #fff; }
+  h1 { margin: 0; font: 700 18px/1.2 var(--display); letter-spacing: .06em; }
+  .stats { display: flex; gap: 4px; }
+  .stat { color: var(--muted); background: none; border: 1px solid transparent; border-radius: 6px; padding: 3px 10px; cursor: pointer; text-transform: uppercase; font-size: 11.5px; letter-spacing: .6px; }
+  .stat b { font: 700 17px/1 var(--display); margin-right: 7px; color: var(--text); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+  .stat:hover { background: var(--panel); }
+  .stat.active { background: var(--panel); border-color: var(--line); color: var(--text); }
+  .stat.ok b { color: var(--ok); } .stat.warning b { color: var(--warning); } .stat.error b, .stat.offline b { color: var(--error); }
+  .spacer { flex: 1; }
+  .legend { display: flex; gap: 16px; color: var(--muted); font-size: 12.5px; }
+  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; }
+  .search { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 5px 11px; width: 210px; }
+  .search:focus { outline: none; border-color: var(--accent); }
+  .btn { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 5px 14px; cursor: pointer; font-weight: 600; font-size: 12.5px; text-decoration: none; color: var(--text); white-space: nowrap; }
+  .btn:hover { border-color: var(--faint); background: var(--panel-2); }
+  .btn.danger { color: var(--error); }
+  .btn.danger:hover { border-color: var(--error); }
+  .btn:focus-visible, .stat:focus-visible, .node:focus-visible .dot { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #meta { margin-left: 8px; }
+  .stale { color: var(--error); font-weight: 600; }
+
+  main { flex: 1; overflow: hidden; min-height: 0; }
+  #map { position: relative; width: 100%; height: 100%; }
+  .street { position: absolute; font-family: var(--display); font-weight: 800; letter-spacing: .14em; line-height: 1; color: #243450; white-space: nowrap; pointer-events: none; user-select: none; }
+  .zone { position: absolute; background: var(--zone); border: 1px dashed var(--zone-line); border-radius: 5px; }
+  .zone > h2 { position: absolute; top: 5px; left: 8px; right: 8px; margin: 0; font-size: 10.5px; line-height: 1.3; font-weight: 600; color: #9aa8bf; text-transform: uppercase; letter-spacing: .07em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+  .zone .rz { display: none; position: absolute; right: 0; bottom: 0; width: 16px; height: 16px; cursor: nwse-resize; background: linear-gradient(135deg, transparent 50%, var(--faint) 50%); border-radius: 0 0 4px 0; }
+  .strip { position: absolute; left: 14px; width: 170px; color: var(--muted); font-size: 11.5px; line-height: 1.35; border-bottom: 1px dashed var(--line); padding-bottom: 5px; }
+  .strip b { display: block; color: var(--text); text-transform: uppercase; letter-spacing: .6px; font-size: 11px; }
+
+  .node { position: absolute; width: var(--d, 26px); height: var(--d, 26px); background: none; border: 0; padding: 0; cursor: pointer; touch-action: none; }
+  .node:hover, .node:focus-visible { z-index: 3; outline: none; }
+  .node.dim { opacity: .14; }
+  .dot { width: var(--d, 26px); height: var(--d, 26px); border-radius: 50%; display: grid; place-items: center; background: var(--c); border: 2px solid color-mix(in srgb, var(--c) 55%, #000);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 22%, transparent), 0 0 10px color-mix(in srgb, var(--c) 60%, transparent); transition: transform .12s; position: relative; }
+  .node:hover .dot { transform: scale(1.15); }
+  .dot svg { width: calc(var(--d, 26px) * .54); height: calc(var(--d, 26px) * .54); fill: #fff; }
+  .node.ok { --c: var(--ok); } .node.warning { --c: var(--warning); } .node.error { --c: var(--error); } .node.offline { --c: var(--offline); }
+  .node.error .dot, .node.offline .dot { animation: pulse 1.4s infinite; }
+  .node.offline .dot { border-color: var(--error); }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--error) 25%, transparent), 0 0 16px var(--error); } }
+  @media (prefers-reduced-motion: reduce) { .dot { animation: none !important; transition: none; } }
+  .cmyk { position: absolute; bottom: -6px; display: flex; gap: 1px; padding: 1px 2px; background: var(--bg); border-radius: 5px; }
+  .cmyk i { width: 3px; height: 3px; border-radius: 50%; }
+  .label { position: absolute; top: calc(var(--d, 26px) + 5px); left: 50%; transform: translateX(-50%); width: 112px; text-align: center; font-size: 11px; line-height: 1.25; overflow-wrap: anywhere; pointer-events: none; text-shadow: 0 0 4px var(--bg), 0 0 4px var(--bg), 0 0 6px var(--bg); }
+  .label small { display: block; color: var(--muted); font-size: 10.5px; }
+  .label small.low { color: var(--error); font-weight: 700; }
+  /* Labels hidden: show a compact tooltip card on hover instead */
+  body.nolabels .label { display: none; top: calc(var(--d, 26px) + 8px); width: max-content; max-width: 240px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; text-shadow: none; font-size: 12px; box-shadow: 0 8px 24px #0009; }
+  body.nolabels .node:hover .label, body.nolabels .node:focus-visible .label { display: block; }
+
+  body.edit .zone { border-style: solid; border-color: #3d7a8c; cursor: move; touch-action: none; }
+  body.edit .zone .rz { display: block; }
+  .zone .del { display: none; position: absolute; top: 3px; right: 3px; width: 18px; height: 18px; border-radius: 50%; border: 0; padding: 0; background: var(--error); color: #fff; font-size: 13px; line-height: 18px; font-weight: 700; cursor: pointer; }
+  body.edit .zone .del { display: block; }
+  body.edit .street { pointer-events: auto; cursor: pointer; color: #3a5070; }
+  body.edit .street:hover { color: var(--error); text-decoration: line-through; }
+  body.edit .node { cursor: grab; }
+  body.edit .dragging { cursor: grabbing; opacity: .85; z-index: 4; }
+  body.edit #editBtn { background: var(--warning); color: #0a0d14; border-color: var(--warning); }
+  .empty { color: var(--muted); padding: 40px; }
+  body:not(.admin) .admin-only { display: none !important; }
+
+  .overlay { position: fixed; inset: 0; background: rgba(3, 6, 12, .62); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
+  .overlay.open { display: flex; }
+  .modal { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; width: min(560px, 100%); max-height: 92vh; display: flex; flex-direction: column; box-shadow: 0 24px 70px #000b; }
+  .modal.wide { width: min(860px, 100%); }
+  .mhead { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+  .mhead .ttl { flex: 1 1 220px; min-width: 0; }
+  .mhead h3 { margin: 0; font: 650 16px/1.3 var(--display); overflow-wrap: anywhere; }
+  .mhead .sub { color: var(--muted); font-size: 12px; }
+  .mbody { padding: 4px 18px 18px; overflow: auto; }
+  .pill { font-size: 11px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; color: var(--c); background: color-mix(in srgb, var(--c) 15%, transparent); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); white-space: nowrap; }
+  .pill.tag { --c: var(--accent); }
+  .pill.ok { --c: var(--ok); } .pill.warning { --c: var(--warning); } .pill.error { --c: var(--error); } .pill.offline { --c: var(--offline); }
+  .sect { color: var(--faint); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; margin: 18px 0 8px; }
+  .kv { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .kv div { background: var(--panel-2); padding: 8px 12px; min-width: 0; }
+  .kv span { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .5px; }
+  .kv b { font-weight: 600; overflow-wrap: anywhere; }
+  .kv .full { grid-column: 1 / -1; }
+  .mono { font-family: "Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace; font-size: .95em; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) 150px 48px; gap: 12px; align-items: center; margin: 7px 0; }
+  .row .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar { height: 7px; background: #263348; border-radius: 4px; overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 4px; }
+  .row .p { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .row.low .p { color: var(--error); font-weight: 700; }
+  .fault { border-radius: 8px; padding: 11px 14px; margin-bottom: 8px; border-left: 3px solid var(--c); background: color-mix(in srgb, var(--c) 11%, transparent); }
+  .fault.critical { --c: var(--error); } .fault.warning { --c: var(--warning); }
+  .fault b { color: var(--c); font-size: 14px; }
+  .fault p { margin: 4px 0; color: var(--text); } .fault .det { color: var(--muted); }
+  .fault ol { margin: 6px 0 0; padding-left: 20px; } .fault li { margin: 2px 0; }
+  .allok { display: flex; align-items: center; gap: 8px; color: var(--ok); font-weight: 600; background: color-mix(in srgb, var(--ok) 9%, transparent); border-radius: 8px; padding: 10px 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--faint); font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: .6px; white-space: nowrap; }
+  td small { color: var(--muted); }
+  .st { white-space: nowrap; } .st i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; }
+  .form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+  .form label { color: var(--muted); font-size: 12px; } .form .full { grid-column: 1 / -1; }
+  .form input, .form select { display: block; width: 100%; margin-top: 4px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; color: var(--text); font: inherit; }
+  .form input:focus, .form select:focus { outline: none; border-color: var(--accent); }
+  .actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #0a0d14; } .btn:disabled { opacity: .5; cursor: default; }
+  .note { margin-top: 14px; border-radius: 8px; padding: 10px 14px; background: var(--panel-2); overflow-wrap: anywhere; } .note:empty { display: none; }
+  .note.good { color: var(--ok); } .note.bad { color: var(--error); } .note small { display: block; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="mark"><svg viewBox="0 0 24 24"><path d="M7 3h10v4H7zM5 8h14a2 2 0 0 1 2 2v6h-3v-3H6v3H3v-6a2 2 0 0 1 2-2zm3 7h8v6H8z"/></svg></span>
+    <h1>PRINTERS DASHBOARD</h1>
+    <span class="pill tag admin-only">Admin</span>
+  </div>
+  <div class="stats" id="stats"></div>
+  <span class="spacer"></span>
+  <span class="legend">
+    <span><i style="background:var(--ok)"></i>Online</span><span><i style="background:var(--warning)"></i>Warning</span>
+    <span><i style="background:var(--error)"></i>Fault</span><span><i style="background:var(--offline);outline:2px solid var(--error)"></i>Offline</span>
+  </span>
+  <input class="search" id="search" type="search" placeholder="Search name, IP or model" aria-label="Search printers">
+</header>
+<main><div id="map"></div></main>
+<footer>
+  <button class="btn" id="labels">Toggle labels</button>
+  <button class="btn admin-only" id="addBtn">Add printer</button>
+  <button class="btn admin-only" id="reportBtn">Send report to Telegram</button>
+  <button class="btn admin-only" id="editBtn">Edit layout</button>
+  <button class="btn" id="eventsBtn">Event log</button>
+  <button class="btn admin-only" id="refresh">Refresh now</button>
+  <span id="meta">Loading…</span>
+  <span class="spacer"></span>
+  <a class="btn" id="modeLink" href="/admin/">Admin</a>
+</footer>
+
+<div class="overlay" id="overlay"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+
+<script>
+const LABEL = {ok: "Online", warning: "Warning", error: "Fault", offline: "Offline"};
+const ICON = {
+  printer: '<svg viewBox="0 0 24 24"><path d="M7 3h10v4H7zM5 8h14a2 2 0 0 1 2 2v6h-3v-3H6v3H3v-6a2 2 0 0 1 2-2zm3 7h8v6H8z"/></svg>',
+  mfp: '<svg viewBox="0 0 24 24"><path d="M4 3h16v3H4zM3 7h18a1 1 0 0 1 1 1v8h-3v-3H5v3H2V8a1 1 0 0 1 1-1zm14 2v2h3V9zM7 15h10v6H7z"/></svg>',
+  inkjet: '<svg viewBox="0 0 24 24"><path d="M8 2h8l1 6H7zM4 9h16a2 2 0 0 1 2 2v5h-4v-2H6v2H2v-5a2 2 0 0 1 2-2zm3 7h10l1 5H6z"/></svg>'
+};
+// The same page serves two views: "/" is the read-only monitor, "/admin/" (password) can edit the map.
+const ADMIN = location.pathname.startsWith("/admin");
+document.body.classList.toggle("admin", ADMIN);
+let openForm = false;
+let data = null, filter = "all", openIp = null, openEvents = false;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+
+function ago(ts, now) {
+  const s = Math.max(0, Math.round(now - ts)), m = Math.round(s / 60);
+  if (s < 60) return s + " s ago";
+  if (m < 60) return m + " min ago";
+  if (m < 1440) return Math.round(m / 60) + " h ago";
+  return Math.round(m / 1440) + " d ago";
+}
+const clock = ts => new Date(ts * 1000).toLocaleString("en-GB", {day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit"});
+const inks = p => p.supplies.filter(s => s.kind === "ink");
+function kind(p) {
+  const m = (p.model + " " + p.name).toLowerCase();
+  if (/officejet|deskjet|inkjet|ink tank|smart tank/.test(m)) return "inkjet";
+  if (/mfp|\d{4}i\b|ir-?adv|\bmp\b|\bim\b|taskalfa/.test(m)) return "mfp";
+  return "printer";
+}
+function zoneOf(p) {
+  const m = p.name.match(/\(([^)]+)\)\s*$/);
+  return (m ? m[1] : p.location || "Unassigned").trim();
+}
+function shortName(p) { return hasMap ? p.name : p.name.replace(/\s*\([^)]+\)\s*$/, ""); }
+function minInk(p) {
+  const v = inks(p).map(s => s.pct).filter(x => x != null);
+  return v.length ? Math.min(...v) : null;
+}
+function matches(p) {
+  const q = $("search").value.trim().toLowerCase();
+  const f = filter === "all" || p.status === filter;
+  return f && (!q || [p.name, p.location, p.ip, p.model, p.serial].join(" ").toLowerCase().includes(q));
+}
+function node(p) {
+  const mi = minInk(p), color = inks(p).length >= 3, at = pos.nodes[p.ip];
+  const sub = p.status === "offline" ? "Offline" : mi != null ? (kind(p) === "inkjet" ? "Ink " : "Toner ") + mi + "%" : p.ip;
+  return `<button class="node ${p.status}${matches(p) ? "" : " dim"}" data-ip="${esc(p.ip)}" style="left:${nodeLeft(at)}px;top:${nodeTop(at)}px" aria-label="${esc(p.name)}, ${LABEL[p.status]}">
+    <span class="dot">${ICON[kind(p)]}${color ? '<span class="cmyk"><i style="background:var(--cyan)"></i><i style="background:var(--magenta)"></i><i style="background:var(--yellow)"></i><i style="background:#fff"></i></span>' : ""}</span>
+    <span class="label">${esc(shortName(p))}<small class="${mi != null && mi <= data.toner_threshold ? "low" : ""}">${esc(sub)}</small></span></button>`;
+}
+
+// ---- map layout: saved positions from the server, automatic ones for anything not placed yet
+let layout = {zones: {}, nodes: {}}, pos = {zones: {}, nodes: {}}, editing = false, drag = null, hasMap = false;
+const view = {s: 1, tx: 0, ty: 0, x0: 0, y0: 0, d: 26};   // map zoom and offset (fit to window); d = icon size on screen
+// Map coordinates (as saved in layout.json) to screen pixels. A printer's saved x,y is the top-left of a 26-unit icon.
+const X = x => Math.round(view.tx + (x - view.x0) * view.s), Y = y => Math.round(view.ty + (y - view.y0) * view.s);
+const nodeLeft = p => X(p.x + 13) - view.d / 2, nodeTop = p => Y(p.y + 13) - view.d / 2;
+const zoneBox = r => `left:${X(r.x)}px;top:${Y(r.y)}px;width:${Math.round(r.w * view.s)}px;height:${Math.round(r.h * view.s)}px`;
+function place() {
+  const groups = {};
+  for (const p of data.printers) (groups[zoneOf(p)] ||= []).push(p);
+  pos = {zones: {}, nodes: {}, strip: null};
+  hasMap = Object.keys(layout.zones).length > 0;
+  if (hasMap) {
+    // A drawn site map: zones are fixed places; printers not placed yet wait in the empty left margin.
+    let i = 0;
+    for (const [z, r] of Object.entries(layout.zones)) pos.zones[z] = {...r};
+    for (const p of [...data.printers].sort((a, b) => a.name.localeCompare(b.name, "en", {numeric: true}))) {
+      if (layout.nodes[p.ip]) { pos.nodes[p.ip] = {...layout.nodes[p.ip]}; continue; }
+      pos.strip ??= 8;
+      pos.nodes[p.ip] = {x: 28 + (i % 3) * 52, y: 72 + Math.floor(i / 3) * 52};
+      i++;
+    }
+    return;
+  }
+  const saved = Object.keys(groups).filter(z => layout.zones[z]);
+  let x = 22, y = 22, rowH = 0;
+  for (const z of saved) { pos.zones[z] = {...layout.zones[z]}; y = Math.max(y, layout.zones[z].y + layout.zones[z].h + 22); }
+  const maxW = Math.max(600, document.querySelector("main").clientWidth - 20);
+  for (const z of Object.keys(groups).filter(z => !layout.zones[z]).sort((a, b) => a.localeCompare(b))) {
+    const cols = Math.min(groups[z].length, 4), rows = Math.ceil(groups[z].length / 4);
+    const w = Math.max(200, cols * 132 + 24), h = 36 + rows * 112;
+    if (x > 22 && x + w > maxW) { x = 22; y += rowH + 22; rowH = 0; }
+    pos.zones[z] = {x, y, w, h};
+    x += w + 22; rowH = Math.max(rowH, h);
+  }
+  for (const [z, list] of Object.entries(groups)) {
+    const r = pos.zones[z], cols = Math.max(1, Math.floor((r.w - 24) / 132));
+    list.sort((a, b) => a.name.localeCompare(b.name, "en", {numeric: true})).forEach((p, i) => {
+      pos.nodes[p.ip] = layout.nodes[p.ip] ? {...layout.nodes[p.ip]} : {x: r.x + 60 + (i % cols) * 132, y: r.y + 40 + Math.floor(i / cols) * 112};
+    });
+  }
+}
+async function saveLayout(moved) {
+  // With a site map only what was actually dragged is stored, so unplaced printers stay in the waiting area.
+  const nodes = hasMap ? {...layout.nodes} : pos.nodes;
+  if (hasMap) for (const ip of moved) nodes[ip] = pos.nodes[ip];
+  layout = {zones: pos.zones, nodes, streets: layout.streets || []};
+  try {
+    const r = await fetch("/admin/api/layout", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(layout)});
+    if (!r.ok) throw 0;
+  } catch (e) { $("meta").innerHTML = `<span class="stale">Layout could not be saved</span>`; }
+}
+const snap = v => Math.max(0, Math.round(v / 6) * 6);
+function startDrag(e) {
+  if (!editing || e.button || e.target.closest(".del")) return;
+  const rz = e.target.closest(".rz"), n = e.target.closest(".node"), z = e.target.closest(".zone");
+  const el = n || z;
+  if (!el) return;
+  e.preventDefault();
+  const key = n ? n.dataset.ip : z.dataset.z, r = n ? pos.nodes[key] : pos.zones[key];
+  drag = {el, key, mode: rz ? "resize" : n ? "node" : "zone", sx: e.clientX, sy: e.clientY, r: {...r}, inside: []};
+  if (drag.mode === "zone")
+    for (const [ip, p] of Object.entries(pos.nodes))
+      if (p.x + 13 >= r.x && p.x + 13 <= r.x + r.w && p.y + 13 >= r.y && p.y + 13 <= r.y + r.h)
+        drag.inside.push({ip, el: document.querySelector(`.node[data-ip="${CSS.escape(ip)}"]`), x: p.x, y: p.y});
+  el.classList.add("dragging");
+  el.setPointerCapture(e.pointerId);
+}
+function moveDrag(e) {
+  if (!drag) return;
+  const dx = (e.clientX - drag.sx) / view.s, dy = (e.clientY - drag.sy) / view.s, r = drag.r;
+  if (drag.mode === "resize") {
+    const t = pos.zones[drag.key];
+    t.w = Math.max(60, snap(r.w + dx)); t.h = Math.max(40, snap(r.h + dy));
+    drag.el.style.cssText = zoneBox(t);
+    return;
+  }
+  const t = drag.mode === "node" ? pos.nodes[drag.key] : pos.zones[drag.key];
+  t.x = snap(r.x + dx); t.y = snap(r.y + dy);
+  if (drag.mode === "node") { drag.el.style.left = nodeLeft(t) + "px"; drag.el.style.top = nodeTop(t) + "px"; }
+  else drag.el.style.cssText = zoneBox(t);
+  for (const c of drag.inside) {
+    const q = pos.nodes[c.ip];
+    q.x = Math.max(0, c.x + t.x - r.x); q.y = Math.max(0, c.y + t.y - r.y);
+    c.el.style.left = nodeLeft(q) + "px"; c.el.style.top = nodeTop(q) + "px";
+  }
+}
+function endDrag() {
+  if (!drag) return;
+  drag.el.classList.remove("dragging");
+  const moved = drag.mode === "node" ? [drag.key] : drag.inside.map(c => c.ip);
+  drag = null;
+  saveLayout(moved).then(render);
+}
+
+function levelRow(name, pct, color, low, some, empty) {
+  const txt = empty ? "Empty" : pct != null ? pct + "%" : some ? "OK" : "n/a";
+  const w = empty ? 0 : pct != null ? pct : some ? 100 : 0;
+  return `<div class="row${low ? " low" : ""}"><span class="n" title="${esc(name)}">${esc(name)}</span>
+    <span class="bar"><i style="width:${w}%;background:var(--${color});${pct == null && some ? "opacity:.3" : ""}"></i></span><span class="p">${txt}</span></div>`;
+}
+function details(p) {
+  const th = data.toner_threshold, ink = inks(p), rest = p.supplies.filter(s => s.kind !== "ink");
+  let h = `<div class="mhead"><div class="ttl"><h3>${esc(p.name)}</h3><div class="sub">${esc(p.model || "Unknown model")} · <span class="mono">${esc(p.ip)}</span></div></div>
+    ${p.ownership ? `<span class="pill tag">${esc(p.ownership)}</span>` : ""}<span class="pill ${p.status}">${LABEL[p.status]}</span>
+    <a class="btn" href="http://${esc(p.ip)}" target="_blank" rel="noopener">Web page</a>
+    ${ADMIN ? `<button class="btn" data-edit="${esc(p.ip)}">Edit</button><button class="btn danger" data-delete="${esc(p.ip)}">Delete</button>` : ""}
+    <button class="btn" data-close>Close</button></div><div class="mbody">`;
+  h += `<div class="sect">Status</div>` + (p.faults.length ? p.faults.map(f => `<div class="fault ${f.severity}"><b>${esc(f.title_en || f.title)}</b><p>${esc(f.explain_en || "")}</p>
+      ${f.detail && !(f.title_en || "").includes(f.detail) ? `<p class="det">Printer message: ${esc(f.detail)}</p>` : ""}<ol>${(f.steps_en || []).map(s => `<li>${esc(s)}</li>`).join("")}</ol></div>`).join("")
+    : `<div class="allok">● No active issues${p.activity ? " · " + esc(p.activity) : ""}</div>`);
+  const kv = [["IP address", `<span class="mono">${esc(p.ip)}</span>`], ["Serial number", `<span class="mono">${esc(p.serial || "—")}</span>`],
+    ["Location", esc(p.location || "—")], ["Ownership", esc(p.ownership || "—")], ["Page count", p.pages != null ? p.pages.toLocaleString("en") : "—"],
+    ["Model", esc(p.model || "—")], ["Panel message", esc(p.console || "—")], ["Status light", p.web && p.web.led != null ? ["Green", "Yellow", "Red"][Math.min(p.web.led, 2)] + (p.web.led && p.web.sleeping ? " (asleep, reason hidden)" : "") : "—"],
+    ["Fault source", p.web_only ? "Printer web page" : p.web ? "SNMP, checked against web page" : "SNMP only"],
+    ["Last poll", ago(p.checked_at, data.now) + (p.stale && p.read_at ? ` (levels from ${ago(p.read_at, data.now)})` : p.stale ? " (partial read, showing last full data)" : "")]];
+  h += `<div class="sect">Device</div><div class="kv">${kv.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join("")}</div>`;
+  if (ink.length) h += `<div class="sect">Toner / Ink</div>` + ink.map(s => levelRow(s.name, s.pct, s.color, s.pct != null && s.pct <= th, s.some)).join("");
+  if (rest.length) h += `<div class="sect">Consumables</div>` + rest.map(s => s.kind === "waste" && s.pct == null
+      ? `<div class="row"><span class="n">${esc(s.name)}</span><span></span><span class="p">${s.some ? "OK" : "n/a"}</span></div>`
+      : levelRow(s.name + (s.kind === "waste" ? " (used)" : ""), s.pct, "other", false, s.some)).join("");
+  if (p.trays.length) h += `<div class="sect">Paper</div>` + p.trays.map(t => levelRow(t.name, t.pct, "other", false, t.some, t.empty)).join("");
+  const ev = data.events.filter(e => e.ip === p.ip).slice(0, 8);
+  if (ev.length) h += `<div class="sect">Recent events</div>` + eventsTable(ev, false);
+  return h + "</div>";
+}
+function eventsTable(list, withName) {
+  const names = Object.fromEntries(data.printers.map(p => [p.ip, p.name]));
+  return `<table><thead><tr>${withName ? "<th>Printer</th>" : ""}<th>Event</th><th>Started</th><th>State</th></tr></thead><tbody>` +
+    (list.map(e => `<tr>${withName ? `<td>${esc(names[e.ip] || e.name)}<br><small class="mono">${esc(e.ip)}</small></td>` : ""}<td>${esc(e.title_en || e.title)}</td>
+      <td>${clock(e.started)}</td><td class="st">${e.ended ? `<i style="background:var(--ok)"></i>Resolved ${clock(e.ended)}` : `<i style="background:var(--${e.severity === "critical" ? "error" : "warning"})"></i>Active`}</td></tr>`).join("")
+      || `<tr><td colspan="4" class="empty">No events yet.</td></tr>`) + "</tbody></table>";
+}
+function renderModal() {
+  if (openForm) return;  // the periodic refresh must not wipe what is being typed
+  const p = openIp && data.printers.find(x => x.ip === openIp);
+  const body = $("modal").querySelector(".mbody"), scroll = body ? body.scrollTop : 0;
+  if (p) { $("modal").className = "modal"; $("modal").innerHTML = details(p); }
+  else if (openEvents) {
+    $("modal").className = "modal wide";
+    $("modal").innerHTML = `<div class="mhead"><div class="ttl"><h3>Event log</h3><div class="sub">Last 100 events</div></div><button class="btn" data-close>Close</button></div><div class="mbody"><div class="sect"></div>${eventsTable(data.events, true)}</div>`;
+  }
+  $("overlay").classList.toggle("open", !!p || openEvents);
+  const nb = $("modal").querySelector(".mbody"); if (nb) nb.scrollTop = scroll;
+}
+function render() {
+  if (!data) return;
+  const ps = data.printers, count = s => ps.filter(p => p.status === s).length;
+  const stats = [["all", ps.length, "devices", ""], ["ok", count("ok"), "up", "ok"], ["warning", count("warning"), "warning", "warning"],
+                 ["error", count("error"), "fault", "error"], ["offline", count("offline"), "down", "offline"]];
+  $("stats").innerHTML = stats.map(([k, n, label, cls]) => `<button class="stat ${cls}${filter === k ? " active" : ""}" data-f="${k}"><b>${n}</b>${label}</button>`).join("");
+  if (!editing) layout = data.layout && data.layout.nodes ? data.layout : {zones: {}, nodes: {}};
+  place();
+  // Crop the view to what is on the map and scale it to fill the window (no scrollbars, no empty margins).
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  const grow = (x, y, w, h) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x + w); y1 = Math.max(y1, y + h); };
+  for (const r of Object.values(pos.zones)) grow(r.x, r.y, r.w, r.h);
+  for (const n of Object.values(pos.nodes)) grow(n.x - 8, n.y - 8, 42, 42);
+  for (const s of layout.streets || []) grow(s.x, s.y, s.t.length * 21, 36);
+  if (pos.strip != null) grow(14, pos.strip, 170, 60);
+  if (x0 === Infinity) { x0 = y0 = 0; x1 = y1 = 100; }
+  const pad = editing ? 70 : 20, m = document.querySelector("main"), bw = x1 - x0, bh = y1 - y0;
+  view.s = Math.max(.12, Math.min(1.6, (m.clientWidth - 2 * pad) / bw, (m.clientHeight - 2 * pad) / bh));
+  view.tx = Math.max(pad, (m.clientWidth - bw * view.s) / 2); view.ty = Math.max(pad, (m.clientHeight - bh * view.s) / 2);
+  view.x0 = x0; view.y0 = y0;
+  // Positions follow the zoom, text and icons keep a readable size: nothing is scaled as a picture, so it stays sharp.
+  view.d = Math.round(Math.max(18, Math.min(28, 30 * view.s)));
+  document.body.style.setProperty("--d", view.d + "px");
+  $("map").style.cssText = "";
+  $("map").innerHTML = (layout.streets || []).map((s, i) => `<div class="street" data-s="${i}" title="${editing ? "Click to remove" : ""}" style="left:${X(s.x)}px;top:${Y(s.y)}px;font-size:${Math.max(11, 25 * view.s).toFixed(1)}px">${esc(s.t)}</div>`).join("")
+    + (pos.strip != null ? `<div class="strip" style="left:${X(14)}px;top:${Y(pos.strip)}px"><b>Not placed yet</b>${ADMIN ? "Use “Edit layout” and drag each printer to its location." : "These printers have no location on the map yet."}</div>` : "")
+    + Object.entries(pos.zones).map(([z, r]) =>
+      `<section class="zone" data-z="${esc(z)}" style="${zoneBox(r)}"><h2 title="${esc(z)}">${esc(z)}</h2><button class="del" title="Remove this place" aria-label="Remove ${esc(z)}">×</button><span class="rz"></span></section>`).join("")
+    + ps.map(node).join("")
+    || `<div class="empty">No printers yet. Add them from the admin page.</div>`;
+  const lc = data.last_cycle.at, stale = lc && data.now - lc > Math.max(60, data.poll_seconds * 4);
+  $("meta").innerHTML = editing ? "Drag printers and zones to move them; drag a zone corner to resize; × removes a place, clicking a street name removes it. Changes save automatically."
+    : (lc ? `Click a printer for details. Polls every ${data.poll_seconds} s · <span class="${stale ? "stale" : ""}">last poll ${ago(lc, data.now)}</span>` : "First poll in progress…");
+  renderModal();
+}
+async function load() {
+  if (drag) return;
+  try { const d = await (await fetch("/api/state")).json(); if (drag) return; data = d; render(); }
+  catch (e) { $("meta").innerHTML = `<span class="stale">Monitor service is not responding</span>`; }
+}
+function closeModal() { openForm = false; openIp = null; openEvents = false; $("overlay").classList.remove("open"); }
+$("stats").addEventListener("click", e => { const t = e.target.closest(".stat"); if (t) { filter = filter === t.dataset.f ? "all" : t.dataset.f; render(); } });
+$("map").addEventListener("pointerdown", startDrag);
+$("map").addEventListener("pointermove", moveDrag);
+$("map").addEventListener("pointerup", endDrag);
+$("map").addEventListener("pointercancel", endDrag);
+if (ADMIN) { $("modeLink").textContent = "Monitor view"; $("modeLink").href = "/"; }
+$("editBtn").addEventListener("click", () => {
+  if (!ADMIN) return;
+  editing = !editing;
+  document.body.classList.toggle("edit", editing);
+  $("editBtn").textContent = editing ? "Done editing" : "Edit layout";
+  render();
+});
+$("map").addEventListener("click", e => {
+  if (!editing) return;
+  const del = e.target.closest(".del"), st = e.target.closest(".street");
+  if (del) {
+    const z = del.closest(".zone").dataset.z;
+    if (!confirm(`Remove "${z}" from the map? Printers inside it stay where they are.`)) return;
+    delete pos.zones[z];
+  } else if (st) {
+    const s = layout.streets[+st.dataset.s];
+    if (!confirm(`Remove the label "${s.t}" from the map?`)) return;
+    layout.streets.splice(+st.dataset.s, 1);
+  } else return;
+  saveLayout([]).then(render);
+});
+$("map").addEventListener("click", e => { const n = e.target.closest(".node"); if (n && !editing) { openIp = n.dataset.ip; openEvents = false; renderModal(); } });
+$("overlay").addEventListener("click", e => { if (e.target === $("overlay") || e.target.closest("[data-close]")) closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+$("search").addEventListener("input", render);
+// Labels are hidden by default (like the network dashboard); the choice is remembered per browser.
+document.body.classList.toggle("nolabels", localStorage.getItem("labels") !== "on");
+$("labels").addEventListener("click", () => localStorage.setItem("labels", document.body.classList.toggle("nolabels") ? "off" : "on"));
+$("eventsBtn").addEventListener("click", () => { openEvents = true; openIp = null; renderModal(); });
+// --- Admin: add a printer, send the report
+async function post(url, body) {
+  try {
+    const r = await fetch(url, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body || {})});
+    const j = await r.json().catch(() => ({}));
+    return r.ok ? j : {ok: false, error: j.error || `Request failed (${r.status}).`};
+  } catch (e) { return {ok: false, error: "Monitor service is not responding."}; }
+}
+$("addBtn").addEventListener("click", () => printerForm(null));
+// The same form adds a printer (old = null) or edits one (old = its row from printers.csv).
+function printerForm(old) {
+  closeModal();
+  openForm = true;
+  $("modal").className = "modal";
+  $("modal").innerHTML = `<div class="mhead"><div class="ttl"><h3>${old ? "Edit printer" : "Add printer"}</h3><div class="sub">${old ? "Change the details, then save" : "Test the connection first, then add it"}</div></div><button class="btn" data-close>Close</button></div>
+    <div class="mbody"><form id="addForm" autocomplete="off"><div class="form">
+      <label class="full">Name *<input name="name" maxlength="80" required placeholder="HP LaserJet M553 (IT)"></label>
+      <label>IP address *<input name="ip" class="mono" maxlength="15" required placeholder="10.20.1.50"></label>
+      <label>Location<input name="location" maxlength="80" placeholder="2nd Floor"></label>
+      <label>Ownership<select name="ownership"><option value="">Company owned</option><option>Rental</option></select></label>
+      <label>SNMP community<input name="community" maxlength="80" placeholder="public (default)"></label></div>
+      ${old ? `<input type="hidden" name="old_ip">` : ""}
+      <div class="note" id="addNote" role="status"></div>
+      <div class="actions"><button type="button" class="btn" id="testBtn">Test connection</button><button class="btn primary">${old ? "Save changes" : "Add printer"}</button></div></form></div>`;
+  $("overlay").classList.add("open");
+  const form = $("addForm"), buttons = form.querySelectorAll("button");
+  if (old) {
+    for (const k of ["name", "ip", "location", "community"]) form.elements[k].value = old[k] || "";
+    form.elements.ownership.value = (old.ownership || "").toLowerCase() === "rental" ? "Rental" : "";
+    form.elements.old_ip.value = old.ip;
+  }
+  const say = (cls, html) => { if ($("addNote")) { $("addNote").className = "note " + cls; $("addNote").innerHTML = html; } };
+  const send = async (url, wait) => {
+    if (!form.reportValidity()) return null;
+    buttons.forEach(b => b.disabled = true);
+    say("", wait);
+    const r = await post(url, Object.fromEntries(new FormData(form)));
+    buttons.forEach(b => b.disabled = false);
+    if (!r.ok) { say("bad", esc(r.error)); return null; }
+    return r;
+  };
+  $("testBtn").addEventListener("click", async () => {
+    const r = await send("/admin/api/printers/test", "Testing… a printer that does not answer takes up to 40 seconds.");
+    if (!r) return;
+    const p = r.printer;
+    if (!p.online) say("bad", "No answer from this IP address.<small>Check that the printer is on and the IP is correct. You can still add it; it will show as Offline.</small>");
+    else say("good", `Printer found: ${esc(p.model || "unknown model")}<small>Serial ${esc(p.serial || "n/a")} · ${p.pages != null ? p.pages.toLocaleString("en") + " pages" : "no page count"}${r.faults.length ? " · " + esc(r.faults.join(", ")) : " · no active faults"}</small>`);
+  });
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const name = form.elements.name.value;
+    if (old) {
+      if (!await send("/admin/api/printers/update", "Saving…")) return;
+      say("good", `${esc(name)} was saved.<small>The dashboard shows the change within a few seconds.</small>`);
+      setTimeout(load, 3000);
+      return;
+    }
+    if (!await send("/admin/api/printers", "Adding…")) return;
+    form.reset();
+    say("good", `${esc(name)} was added.<small>It appears on the map within a minute, under “Not placed yet”. Use “Edit layout” to drag it into place.</small>`);
+    setTimeout(load, 4000);
+  });
+  form.elements.name.focus();
+}
+async function editPrinter(ip) {
+  try {
+    const rows = await (await fetch("/admin/api/printers")).json();
+    const row = rows.find(r => r.ip === ip);
+    if (!row) return alert("This printer is no longer in the list.");
+    printerForm(row);
+  } catch (e) { alert("Monitor service is not responding."); }
+}
+async function deletePrinter(ip) {
+  const p = data.printers.find(x => x.ip === ip);
+  if (!confirm(`Delete "${p ? p.name : ip}" (${ip}) from the dashboard?\n\nIt will no longer be monitored. Its past events stay in the event log.`)) return;
+  const r = await post("/admin/api/printers/delete", {ip});
+  if (!r.ok) return alert(r.error);
+  closeModal();
+  data.printers = data.printers.filter(x => x.ip !== ip);
+  render();
+  setTimeout(load, 3000);
+}
+$("modal").addEventListener("click", e => {
+  const b = e.target.closest("[data-edit],[data-delete]");
+  if (!b || !ADMIN) return;
+  if (b.dataset.edit) editPrinter(b.dataset.edit); else deletePrinter(b.dataset.delete);
+});
+$("reportBtn").addEventListener("click", async () => {
+  const b = $("reportBtn"), label = b.textContent;
+  b.disabled = true; b.textContent = "Sending…";
+  const r = await post("/admin/api/report");
+  b.textContent = r.ok ? "Report sent" : "Not sent";
+  if (!r.ok) alert(r.error);
+  setTimeout(() => { b.textContent = label; b.disabled = false; }, 2500);
+});
+$("refresh").addEventListener("click", async () => {
+  $("meta").textContent = "Polling printers…";
+  await fetch("/admin/api/refresh", {method: "POST"});
+  setTimeout(load, 4000);
+});
+window.addEventListener("resize", () => { if (!drag) render(); });
+load();
+setInterval(load, 5000);
+</script>
+<script>
+// Demo only: open a view from the URL hash, for screenshots (#printer=IP, #events, #add, #edit).
+setTimeout(() => {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h.startsWith("printer=")) document.querySelector(`.node[data-ip="${h.slice(8)}"]`)?.click();
+  else if (h === "events") document.getElementById("eventsBtn").click();
+  else if (h === "edit") document.getElementById("editBtn").click();
+  else if (h === "add") {
+    document.getElementById("addBtn").click();
+    const f = document.querySelector("#modal form");
+    f.name.value = "Logistics ECOSYS P3145dn"; f.ip.value = "10.20.3.41";
+    if (f.location) f.location.value = "Ground Floor";
+    document.getElementById("testBtn").click();
+  }
+}, 1500);
+</script>
+</body>
+</html>

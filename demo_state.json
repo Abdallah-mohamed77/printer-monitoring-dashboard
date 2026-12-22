@@ -1,0 +1,2014 @@
+{
+ "now": 1797917339.1373842,
+ "last_cycle": {
+  "at": 1797917337.9925926
+ },
+ "layout": {
+  "zones": {
+   "ASSEMBLY HALL A": {
+    "x": 210,
+    "y": 40,
+    "w": 120,
+    "h": 63
+   },
+   "METAL WORKS": {
+    "x": 396,
+    "y": 12,
+    "w": 288,
+    "h": 101
+   },
+   "R&D LAB": {
+    "x": 707,
+    "y": 121,
+    "w": 234,
+    "h": 84
+   },
+   "QUALITY CONTROL": {
+    "x": 1068,
+    "y": 120,
+    "w": 126,
+    "h": 90
+   },
+   "UPHOLSTERY": {
+    "x": 1212,
+    "y": 120,
+    "w": 222,
+    "h": 90
+   },
+   "PACKAGING": {
+    "x": 1584,
+    "y": 174,
+    "w": 180,
+    "h": 72
+   },
+   "MAIN GATE": {
+    "x": 1860,
+    "y": 138,
+    "w": 96,
+    "h": 87
+   },
+   "PAINT SHOP": {
+    "x": 228,
+    "y": 276,
+    "w": 184,
+    "h": 83
+   },
+   "PANEL LINE": {
+    "x": 450,
+    "y": 276,
+    "w": 390,
+    "h": 72
+   },
+   "MAINTENANCE": {
+    "x": 1002,
+    "y": 270,
+    "w": 123,
+    "h": 83
+   },
+   "CNC WORKSHOP": {
+    "x": 1134,
+    "y": 270,
+    "w": 250,
+    "h": 86
+   },
+   "TREASURY": {
+    "x": 1398,
+    "y": 270,
+    "w": 99,
+    "h": 86
+   },
+   "TRAINING CENTER": {
+    "x": 1698,
+    "y": 294,
+    "w": 154,
+    "h": 85
+   },
+   "RAW MATERIALS": {
+    "x": 252,
+    "y": 384,
+    "w": 189,
+    "h": 68
+   },
+   "WOOD SHOP": {
+    "x": 456,
+    "y": 378,
+    "w": 294,
+    "h": 84
+   },
+   "FINISHED GOODS": {
+    "x": 1051,
+    "y": 390,
+    "w": 413,
+    "h": 81
+   },
+   "SECURITY OFFICE": {
+    "x": 1697,
+    "y": 400,
+    "w": 162,
+    "h": 108
+   },
+   "SPARE PARTS STORE": {
+    "x": 414,
+    "y": 516,
+    "w": 274,
+    "h": 87
+   },
+   "DESIGN CENTER": {
+    "x": 1026,
+    "y": 510,
+    "w": 324,
+    "h": 72
+   },
+   "IT ROOM": {
+    "x": 1080,
+    "y": 630,
+    "w": 268,
+    "h": 101
+   }
+  },
+  "nodes": {
+   "10.20.2.53": {
+    "x": 1092,
+    "y": 652
+   },
+   "10.20.1.25": {
+    "x": 1164,
+    "y": 652
+   },
+   "10.20.1.11": {
+    "x": 1314,
+    "y": 652
+   },
+   "10.20.2.25": {
+    "x": 1092,
+    "y": 689
+   },
+   "10.20.1.60": {
+    "x": 1266,
+    "y": 652
+   },
+   "10.20.2.74": {
+    "x": 1278,
+    "y": 683
+   },
+   "10.20.1.74": {
+    "x": 1158,
+    "y": 300
+   },
+   "10.20.2.39": {
+    "x": 444,
+    "y": 42
+   },
+   "10.20.1.39": {
+    "x": 282,
+    "y": 306
+   },
+   "10.20.1.46": {
+    "x": 1080,
+    "y": 528
+   },
+   "10.20.1.53": {
+    "x": 1182,
+    "y": 528
+   },
+   "10.20.2.60": {
+    "x": 1116,
+    "y": 150
+   },
+   "10.20.1.32": {
+    "x": 744,
+    "y": 150
+   },
+   "10.20.1.18": {
+    "x": 1674,
+    "y": 196
+   },
+   "10.20.1.67": {
+    "x": 1146,
+    "y": 684
+   },
+   "10.20.2.18": {
+    "x": 1110,
+    "y": 414
+   },
+   "10.20.2.32": {
+    "x": 792,
+    "y": 150
+   },
+   "10.20.2.11": {
+    "x": 564,
+    "y": 298
+   },
+   "10.20.2.46": {
+    "x": 840,
+    "y": 150
+   },
+   "10.20.2.67": {
+    "x": 246,
+    "y": 60
+   },
+   "10.20.3.18": {
+    "x": 594,
+    "y": 174
+   },
+   "10.20.3.11": {
+    "x": 540,
+    "y": 174
+   },
+   "10.20.3.25": {
+    "x": 492,
+    "y": 174
+   }
+  },
+  "streets": [
+   {
+    "t": "NORTH ROAD",
+    "x": 552,
+    "y": 62
+   },
+   {
+    "t": "EAST AVENUE",
+    "x": 1416,
+    "y": 161
+   },
+   {
+    "t": "MAIN STREET",
+    "x": 906,
+    "y": 239
+   },
+   {
+    "t": "LOGISTICS ROAD",
+    "x": 1110,
+    "y": 355
+   },
+   {
+    "t": "YARD",
+    "x": 50,
+    "y": 410
+   },
+   {
+    "t": "WEST ROAD",
+    "x": 238,
+    "y": 468
+   },
+   {
+    "t": "STORE STREET",
+    "x": 642,
+    "y": 477
+   },
+   {
+    "t": "SOUTH ROAD",
+    "x": 1150,
+    "y": 472
+   },
+   {
+    "t": "OFFICE AVENUE",
+    "x": 1382,
+    "y": 545
+   }
+  ]
+ },
+ "poll_seconds": 15,
+ "toner_threshold": 15,
+ "printers": [
+  {
+   "ip": "10.20.1.11",
+   "name": "Finance TA Triumph-Adler 4062i",
+   "location": "2nd Floor",
+   "ownership": "",
+   "checked_at": 1797917317.8368297,
+   "online": true,
+   "status": "ok",
+   "model": "4062i",
+   "serial": "DEMOL9S346",
+   "pages": 160774,
+   "activity": "Ready",
+   "console": "Sleeping...",
+   "supplies": [
+    {
+     "name": "Toner",
+     "pct": null,
+     "color": "black",
+     "kind": "ink",
+     "some": false
+    },
+    {
+     "name": "Waste Toner Box",
+     "pct": null,
+     "color": "other",
+     "kind": "waste",
+     "some": true
+    }
+   ],
+   "trays": [
+    {
+     "name": "Tray 1",
+     "pct": 0,
+     "empty": true,
+     "some": false
+    },
+    {
+     "name": "Tray 2",
+     "pct": 70,
+     "empty": false,
+     "some": false
+    },
+    {
+     "name": "Tray 3",
+     "pct": 70,
+     "empty": false,
+     "some": false
+    },
+    {
+     "name": "Tray 4",
+     "pct": 0,
+     "empty": true,
+     "some": false
+    },
+    {
+     "name": "Tray 5",
+     "pct": 0,
+     "empty": true,
+     "some": false
+    }
+   ],
+   "messages": [],
+   "faults": [],
+   "web": {
+    "led": 0,
+    "message": "Sleeping...",
+    "reasons": [],
+    "sleeping": true
+   },
+   "read_at": 1797917317.8368297
+  },
+  {
+   "ip": "10.20.1.18",
+   "name": "HR P-4035i MFP",
+   "location": "Workshop",
+   "ownership": "Rental",
+   "checked_at": 1797917323.8570468,
+   "online": true,
+   "status": "ok",
+   "model": "P-4035i MFP",
+   "serial": "DEMO3ZD25U",
+   "pages": 26312,
+   "activity": "Ready",
+   "console": "Ready.",
+   "supplies": [
+    {
+     "name": "Toner",
+     "pct": null,
+     "color": "black",
+     "kind": "ink",
+     "some": false
+    },
+    {
+     "name": "Waste Toner Box",
+     "pct": null,
+     "color": "other",
+     "kind": "waste",
+     "some": true
+    }
+   ],
+   "trays": [
+    {
+     "name": "Tray 1",
+     "pct": 0,
+     "empty": true,
+     "some": false
+    },
+    {
+     "name": "Tray 2",
+     "pct": 30,
+     "empty": false,
+     "some": false
+    }
+   ],
+   "messages": [],
+   "faults": [],
+   "web": {
+    "led": 0,
+    "message": "Ready.",
+    "reasons": [],
+    "sleeping": false
+   },
+   "read_at": 1797917323.8570468
+  },
+  {
+   "ip": "10.20.1.25",
+   "name": "IT HP OfficeJet Pro 8023",
+   "location": "Office",
+   "ownership": "",
+   "checked_at": 1797917324.8598514,
+   "online": true,
+   "status": "ok",
+   "model": "HP OfficeJet Pro 8020 series",
+   "serial": "DEMOF5U37E",
+   "pages": 24216,
+   "activity": "Ready",
+   "console": "Genuine HP Cartridge Installed",
+   "supplies": [
+    {
+     "name": "magenta ink HP unknown",
+     "pct": 63,
+     "color": "magenta",
+     "kind": "ink",
+     "some": false
+    },
+    {
+     "name": "cyan ink HP unknown",
+     "pct": 43,
+     "color": "cyan",
+     "kind": "ink",
+     "some": false
+    },
+    {
+     "name": "yellow ink HP unknown",
+     "pct": 64,
+     "color": "yellow",
+     "kind": "ink",
+     "some": false
+    },
+    {
+     "name": "black ink HP unknown",
+     "pct": 97,
+     "color": "black",
+     "kind": "ink",
+     "some": false
+    }
+   ],
+   "trays": [
+    {
+     "name": "Tray 1",
+     "pct": null,
+     "empty": false,
+     "some": false
+    }
+   ],
+   "messages": [
+    "65561"
+   ],
+   "faults": [],
+   "web": {
+    "led": 0,
+    "message": "",
+    "reasons": [],
+    "sleeping": true
+   },
+   "read_at": 1797917324.8598514
+  },
+  {
+   "ip": "10.20.1.32",
+   "name": "Purchasing FS-2100DN",
+   "location": "Workshop",
+   "ownership": "Rental",
+   "checked_at": 1797917301.7748694,
+   "online": false,
+   "status": "offline",
+   "model": "",
+   "serial": "DEMOS3E28J",
+   "pages": null,
+   "activity": "",
+   "console": "",
+   "supplies": [],
+   "trays": [],
+   "messages": [],
+   "faults": [
+    {
+     "key": "offline",
+     "type": "offline",
+     "severity": "critical",
+     "title": "البرنتر مش بترد خالص",
+     "explain": "البرنتر مش ظاهرة على الشبكة: يا مطفية، يا كابل الشبكة مفصول، يا الـ IP اتغيّر.",
+     "steps": [
+      "اتأكد إن البرنتر شغّالة ومتوصلة بالكهربا.",
+      "شوف كابل الشبكة ولمبة البورت في البرنتر وفي السويتش.",
+      "اطبع صفحة إعدادات الشبكة من البرنتر واتأكد إن الـ IP زي ما هو.",
+      "اطفيها 30 ثانية وشغّلها تاني."
+     ],
+     "detail": "",
+     "title_en": "Printer not responding",
+     "explain_en": "The printer is unreachable on the network: powered off, network cable unplugged, or its IP address changed.",
+     "steps_en": [
+      "Check that the printer is powered on.",
+      "Check the network cable and the link light on the printer and the switch.",
+      "Print the network configuration page and confirm the IP address is unchanged.",
+      "Power it off for 30 seconds, then back on."
+     ]
+    }
+   ],
+   "web": null
+  },
+  {
+   "ip": "10.20.1.39",
+   "name": "Quality 3262i",
+   "location": "2nd Floor",
+   "ownership": "Rental",
+   "checked_at": 1797917325.8642695,
+   "online": true,
+   "status": "ok",
+   "model": "3262i",
+   "serial": "DEMO97KB6C",
+   "pages": 33540,
+   "activity": "Ready",
+   "console": "Sleeping...",
+   "supplies": [
+    {
+     "name": "Toner",
+     "pct": null,
+     "color": "black",
+     "kind": "ink",
+     "some": false
+    },
+    {
+     "name": "Waste Toner Box",
+     "pct": null,
+     "color": "other",
+     "kind": "waste",
+     "some": true
+    }
+   ],
+   "trays": [
+    {
+     "name": "Tray 1",
+     "pct": 0,
+     "empty": true,
+     "some": false
+    },
+    {
+     "name": "Tray 2",
+     "pct": 0,
+     "empty": true,
+     "some": false
+    },
+    {
+     "name": "Tray 3",
+     "pct": 30,
+     "empty": false,
+     "some": false
+    },
+    {
+     "name": "Tray 4",
+     "pct": 70,
+     "empty": false,
+     "some": false
+    },
+    {
+     "name": "Tray 5",
+     "pct": 0,
+     "empty": true,
+     "some": false
+    }
+   ],
+   "messages": [],
+   "faults": [],
+   "web": {
+    "led": 1,
+    "message": "Sleeping...",
+    "reasons": [],
+    "sleeping": true
+   },
+   "read_at": 1797917325.8642695
+  },
+  {
+   "ip": "10.20.1.46",
+   "name": "Warehouse P-4035i MFP",
+   "location": "Workshop",
+   "ownership": "Rental",
+   "checked_at": 1797917325.866245,
+   "online": true,
+   "status": "ok",
+   "model": "P-4035i MFP",
+   "serial": "DEMO43DYUL",
+   "pages": 161501,
+   "activity": "Ready",
+   "console": "Sleeping",
+   "supplies": [
+    {
+     "name": "Toner",
+     "pct": null,
+     "color": "black",
+     "kind": "ink",
+     "some": false
+    },
+    {
+     "name": "Waste Toner Box",
+     "pct": null,
+     "color": "other",
+     "kind": "waste",
+     "some": true
+    }
+   ],
+   "trays": [
+    {
+     "name": "Tray 1",
+     "pct": null,
+     "empty": false,
+     "some": true
+    },
+    {
+     "name": "Tray 2",
+     "pct": 0,
+     "empty": true,
+     "some": false
+    }
+   ],
+   "messages": [],
+   "faults": [],
+   "web": {
+    "led": 0,
+    "message": "Sleeping",
+    "reasons": [],
+    "sleeping": true
+   },
+   "read_at": 1797917325.866245
+  },
+  {
+   "ip": "10.20.1.53",
+   "name": "Production 4062i",
+   "location": "Ground Floor",
+   "ownership": "Rental",
+   "checked_at": 1797917325.8664389,
+   "online": true,
+   "status": "ok",
+   "model": "4062i",
+   "serial": "DEMOWPKFBF",
+   "pages": 158581,
+   "activity": "Ready",
+   "console": "Sleeping...",
+   "supplies": [
+    {
+     "name": "Toner",
+     "pct": null,
+     "color": "black",
+     "kind": "ink",
+     "some": false
+    },
+    {
+     "name": "Waste Toner Box",
+     "pct": null,
+     "color": "other",
+     "kind": "waste",
+     "some": true
+    }
+   ],
+   "trays": [
+    {
+     "name": "Tray 1",
+     "pct": 0,
+     "empty": true,
+     "some": false
+    },
+    {
+     "name": "Tray 2",
+     "pct": 100,
+     "empty": false,
+     "some": false
+    },
+    {
+     "name": "Tray 3",
+     "pct": 70,
+     "empty": false,
+     "some": false
+    },
+    {
+     "name": "Tray 4",
+     "pct": 30,
+     "empty": false,
+     "some": false
+    },
+    {
+     "name": "Tray 5",
+     "pct": null,
+     "empty": false,
+     "some": false
+    }
+   ],
+   "messages": [],
+   "faults": [],
+   "web": {
+    "led": 1,
+    "message": "Sleeping...",
+    "reasons": [],
+    "sleeping": true
+   },
+   "read_at": 1797917325.8664389
+  },
+  {
+   "ip": "10.20.1.60",
+   "name": "Maintenance Triumph-Adler P-4532DN",
+   "location": "Ground Floor",
+   "ownership": "",
+   "checked_at": 1797917325.8639493,
+   "online": true,
+   "status": "warning",
+   "model": "P-4532DN",
+   "serial": "DEMOKYMVJ4",
+   "pages": 142200,
+   "activity": "Ready",
+   "console": "In slaapstand...",
+   "supplies": [
+    {
+     "name": "PK-3010",
+     "pct": 6,
+     "color": "black",
+     "kind": "ink",
+     "some": false
+    },
+    {
+     "name": "Waste Toner Box",
+     "pct": null,
+     "color": "other",
+     "kind": "waste",
+     "some": true
+    }
+   ],
+   "trays": [
+    {
+     "name": "Tray 1",
+     "pct": 0,
+     "empty": true,
+     "some": false
+    },
+    {
+     "name": "Tray 2",
+     "pct": 30,
+     "empty": false,
+     "some": false
+    }
+   ],
+   "messages": [],
+   "faults": [
+    {
+     "key": "low_supply:PK-3010",
+     "type": "low_supply",
+     "severity": "warning",
+     "title": "الحبر قليل: PK-3010 (6%)",
+     "explain": "مستوى الخرطوشة نزل عن الحد اللي محدده.",
+     "steps": [
+      "اطلب أو جهّز خرطوشة بديلة من نفس النوع.",
+      "غيّرها لما الطباعة تبهت أو البرنتر تطلب."
+     ],
+     "detail": "",
+     "title_en": "Toner low: PK-3010 (6%)",
+     "explain_en": "The cartridge level dropped below the configured alert threshold.",
+     "steps_en": [
+      "Order or prepare a replacement cartridge of the same type.",
+      "Replace it when prints fade or the printer asks for it."
+     ],
+     "source": "snmp"
+    }
+   ],
+   "web": {
+    "led": 0,
+    "message": "In slaapstand...",
+    "reasons": [],
+    "sleeping": true
+   },
+   "read_at": 1797917325.8639493
+  },
+  {
+   "ip": "10.20.1.67",
+   "name": "Sales HP OfficeJet Pro 9010",
+   "location": "Ground Floor",
+   "ownership": "",
+   "checked_at": 1797917304.786816,
+   "online": false,
+   "status": "offline",
+   "model": "",
+   "serial": "DEMOTAM9YT",
+   "pages": null,
+   "activity": "",
+   "console": "",
+   "supplies": [],
+   "trays": [],
+   "messages": [],
+   "faults": [
+    {
+     "key": "offline",
+     "type": "offline",
+     "severity": "critical",
+     "title": "البرنتر مش بترد خالص",
+     "explain": "البرنتر مش ظاهرة على الشبكة: يا مطفية، يا كابل الشبكة مفصول، يا الـ IP اتغيّر.",
+     "steps": [
+      "اتأكد إن البرنتر شغّالة ومتوصلة بالكهربا.",
+      "شوف كابل الشبكة ولمبة البورت في البرنتر وفي السويتش.",
+      "اطبع صفحة إعدادات الشبكة من البرنتر واتأكد إن الـ IP زي ما هو.",
+      "اطفيها 30 ثانية وشغّلها تاني."
+     ],
+     "detail": "",
+     "title_en": "Printer not responding",
+     "explain_en": "The printer is unreachable on the network: powered off, network cable unplugged, or its IP address changed.",
+     "steps_en": [
+      "Check that the printer is powered on.",
+      "Check the network cable and the link light on the printer and the switch.",
+      "Print the network configuration page and confirm the IP address is unchanged.",
+      "Power it off for 30 seconds, then back on."
+     ]
+    }
+   ],
+   "web": null
+  },
+  {
+   "ip": "10.20.1.74",
+   "name": "Design 3561i",
+   "location": "Ground Floor",
+   "ownership": "Rental",
+   "checked_at": 1797917328.8752494,
+   "online": true,
+   "status": "ok",
+   "model": "3561i",
+   "serial": "DEMO4LMNYW",
+   "pages": 228192,
+   "activity": "Ready",
+   "console": "Sleeping...",
+   "supplies": [
+    {
+     "name": "Toner",
+     "pct": null,
+     "color": "black",
+     "kind": "ink",
+     "some": false
+    },
+    {
+     "name": "Waste Toner Box",
+     "pct": null,
+     "color": "other",
+     "kind": "waste",
+     "some": true
+    }
+   ],
+   "trays": [
+    {
+     "name": "Tray 1",
+     "pct": 0,
+     "empty": true,
+     "some": false
+    },
+    {
+     "name": "Tray 2",
+     "pct": 30,
+     "empty": false,
+     "some": false
+    },
+    {
+     "name": "Tray 3",
+     "pct": 0,
+     "empty": true,
+     "some": false
+    }
+   ],
+   "messages": [],
+   "faults": [],
+   "web": {
+    "led": 0,
+    "message": "Sleeping...",
+    "reasons": [],
+    "sleeping": true
+   },
+   "read_at": 1797917328.8752494
+  },
+  {
+   "ip": "10.20.2.11",
+   "name": "Logistics P-5032DN",
+   "location": "Office",
+   "ownership": "Rental",
+   "checked_at": 1797917329.8791,
+   "online": true,
+   "status": "ok",
+   "model": "P-5032DN",
+   "serial": "DEMO5HX43K",
+   "pages": 186582,
+   "activity": "Ready",
+   "console": "Sleeping...",
+   "supplies": [
+    {
+     "name": "Toner",
+     "pct": null,
+     "color": "black",
+     "kind": "ink",
+     "some": false
+    },
+    {
+     "name": "Waste Toner Box",
+     "pct": null,
+     "color": "other",
+     "kind": "waste",
+     "some": true
+    }
+   ],
+   "trays": [
+    {
+     "name": "Tray 1",
+     "pct": 0,
+     "empty": true,
+     "some": false
+    },
+    {
+     "name": "Tray 2",
+     "pct": 30,
+     "empty": false,
+     "some": false
+    }
+   ],
+   "messages": [],
+   "faults": [],
+   "web": {
+    "led": 0,
+    "message": "Sleeping...",
+    "reasons": [],
+    "sleeping": true
+   },
+   "read_at": 1797917329.8791
+  },
+  {
+   "ip": "10.20.2.18",
+   "name": "Security P-4531DN",
+   "location": "2nd Floor",
+   "ownership": "Rental",
+   "checked_at": 1797917330.8857458,
+   "online": true,
+   "status": "ok",
+   "model": "P-4531DN",
+   "serial": "DEMOVJRN1W",
+   "pages": 52052,
+   "activity": "Ready",
+   "console": "Please wait.",
+   "supplies": [
+    {
+     "name": "Toner",
+     "pct": null,
+     "color": "black",
+     "kind": "ink",
+     "some": false
+    },
+    {
+     "name": "Waste Toner Box",
+     "pct": null,
+     "color": "other",
+     "kind": "waste",
+     "some": true
+    }
+   ],
+   "trays": [
+    {
+     "name": "Tray 1",
+     "pct": 0,
+     "empty": true,
+     "some": false
+    },
+    {
+     "name": "Tray 2",
+     "pct": null,
+     "empty": false,
+     "some": false
+    }
+   ],
+   "messages": [],
+   "faults": [],
+   "web": {
+    "led": 0,
+    "message": "Please wait.",
+    "reasons": [],
+    "sleeping": false
+   },
+   "read_at": 1797917330.8857458
+  },
+  {
+   "ip": "10.20.2.25",
+   "name": "Planning Kyocera P-5032DN",
+   "location": "1st Floor",
+   "ownership": "",
+   "checked_at": 1797917330.8839214,
+   "online": true,
+   "status": "warning",
+   "model": "P-5032DN",
+   "serial": "DEMO7Y3DJ8",
+   "pages": 112306,
+   "activity": "Ready",
+   "console": "Sleeping...",
+   "supplies": [
+    {
+     "name": "PK-3011",
+     "pct": 7,
+     "color": "black",
+     "kind": "ink",
+     "some": false
+    },
+    {
+     "name": "Waste Toner Box",
+     "pct": null,
+     "color": "other",
+     "kind": "waste",
+     "some": true
+    }
+   ],
+   "trays": [
+    {
+     "name": "Tray 1",
+     "pct": 0,
+     "empty": true,
+     "some": false
+    },
+    {
+     "name": "Tray 2",
+     "pct": 30,
+     "empty": false,
+     "some": false
+    }
+   ],
+   "messages": [],
+   "faults": [
+    {
+     "key": "low_supply:PK-3011",
+     "type": "low_supply",
+     "severity": "warning",
+     "title": "الحبر قليل: PK-3011 (7%)",
+     "explain": "مستوى الخرطوشة نزل عن الحد اللي محدده.",
+     "steps": [
+      "اطلب أو جهّز خرطوشة بديلة من نفس النوع.",
+      "غيّرها لما الطباعة تبهت أو البرنتر تطلب."
+     ],
+     "detail": "",
+     "title_en": "Toner low: PK-3011 (7%)",
+     "explain_en": "The cartridge level dropped below the configured alert threshold.",
+     "steps_en": [
+      "Order or prepare a replacement cartridge of the same type.",
+      "Replace it when prints fade or the printer asks for it."
+     ],
+     "source": "snmp"
+    }
+   ],
+   "web": {
+    "led": 0,
+    "message": "Sleeping...",
+    "reasons": [],
+    "sleeping": true
+   },
+   "read_at": 1797917330.8839214
+  },
+  {
+   "ip": "10.20.2.32",
+   "name": "Admin HP LaserJet E50045",
+   "location": "Office",
+   "ownership": "",
+   "checked_at": 1797917328.8755941,
+   "online": true,
+   "status": "ok",
+   "model": "HP LaserJet E50045",
+   "serial": "DEMOSY5AVS",
+   "pages": 80833,
+   "activity": "",
+   "console": "Sleep mode on",
+   "supplies": [
+    {
+     "name": "Black Cartridge 87A HP CF287A",
+     "pct": 75,
+     "color": "black",
+     "kind": "ink",
+     "some": false
+    }
+   ],
+   "trays": [
+    {
+     "name": "Tray 1",
+     "pct": 0,
+     "empty": true,
+     "some": false
+    },
+    {
+     "name": "Tray 2",
+     "pct": null,
+     "empty": false,
+     "some": true
+    }
+   ],
+   "messages": [
+    "Sleep mode on"
+   ],
+   "faults": [],
+   "web": {
+    "led": null,
+    "message": "Sleep mode on",
+    "reasons": [],
+    "sleeping": true
+   },
+   "read_at": 1797917328.8755941
+  },
+  {
+   "ip": "10.20.2.39",
+   "name": "Stores P-4035i MFP",
+   "location": "1st Floor",
+   "ownership": "Rental",
+   "checked_at": 1797917330.8844128,
+   "online": true,
+   "status": "ok",
+   "model": "P-4035i MFP",
+   "serial": "DEMO8UHTNR",
+   "pages": 47563,
+   "activity": "Ready",
+   "console": "Sleeping",
+   "supplies": [
+    {
+     "name": "Toner",
+     "pct": null,
+     "color": "black",
+     "kind": "ink",
+     "some": false
+    },
+    {
+     "name": "Waste Toner Box",
+     "pct": null,
+     "color": "other",
+     "kind": "waste",
+     "some": true
+    }
+   ],
+   "trays": [
+    {
+     "name": "Tray 1",
+     "pct": 0,
+     "empty": true,
+     "some": false
+    },
+    {
+     "name": "Tray 2",
+     "pct": 30,
+     "empty": false,
+     "some": false
+    }
+   ],
+   "messages": [],
+   "faults": [],
+   "web": {
+    "led": 0,
+    "message": "Sleeping",
+    "reasons": [],
+    "sleeping": true
+   },
+   "read_at": 1797917330.8844128
+  },
+  {
+   "ip": "10.20.2.46",
+   "name": "Paint Shop HP LaserJet M402dw",
+   "location": "Workshop",
+   "ownership": "",
+   "checked_at": 1797917331.8885765,
+   "online": true,
+   "status": "warning",
+   "model": "HP LaserJet M402dw",
+   "serial": "DEMO5B9EE0",
+   "pages": 225866,
+   "activity": "Ready",
+   "console": "",
+   "supplies": [
+    {
+     "name": "Black Cartridge HP CF226A",
+     "pct": 12,
+     "color": "black",
+     "kind": "ink",
+     "some": false
+    }
+   ],
+   "trays": [
+    {
+     "name": "Tray 1",
+     "pct": null,
+     "empty": false,
+     "some": true
+    },
+    {
+     "name": "Tray 2",
+     "pct": null,
+     "empty": false,
+     "some": false
+    }
+   ],
+   "messages": [],
+   "faults": [
+    {
+     "key": "low_supply:Black Cartridge HP CF226A",
+     "type": "low_supply",
+     "severity": "warning",
+     "title": "الحبر قليل: Black Cartridge HP CF226A (12%)",
+     "explain": "مستوى الخرطوشة نزل عن الحد اللي محدده.",
+     "steps": [
+      "اطلب أو جهّز خرطوشة بديلة من نفس النوع.",
+      "غيّرها لما الطباعة تبهت أو البرنتر تطلب."
+     ],
+     "detail": "",
+     "title_en": "Toner low: Black Cartridge HP CF226A (12%)",
+     "explain_en": "The cartridge level dropped below the configured alert threshold.",
+     "steps_en": [
+      "Order or prepare a replacement cartridge of the same type.",
+      "Replace it when prints fade or the printer asks for it."
+     ],
+     "source": "snmp"
+    }
+   ],
+   "web": {
+    "led": 0,
+    "message": "",
+    "reasons": [],
+    "sleeping": true
+   },
+   "read_at": 1797917331.8885765
+  },
+  {
+   "ip": "10.20.2.53",
+   "name": "R&D HP LaserJet Managed M553m",
+   "location": "Office",
+   "ownership": "",
+   "checked_at": 1797917330.8842013,
+   "online": true,
+   "status": "ok",
+   "model": "HP Color LaserJet M553",
+   "serial": "DEMOBGJ09T",
+   "pages": 104797,
+   "activity": "",
+   "console": "Sleep mode on | Ready",
+   "supplies": [
+    {
+     "name": "Black Cartridge 508A HP CF360A",
+     "pct": 85,
+     "color": "black",
+     "kind": "ink",
+     "some": false
+    },
+    {
+     "name": "Cyan Cartridge 508A HP CF361A",
+     "pct": 37,
+     "color": "cyan",
+     "kind": "ink",
+     "some": false
+    },
+    {
+     "name": "Magenta Cartridge 508A HP CF363A",
+     "pct": 36,
+     "color": "magenta",
+     "kind": "ink",
+     "some": false
+    },
+    {
+     "name": "Yellow Cartridge 508A HP CF362A",
+     "pct": 38,
+     "color": "yellow",
+     "kind": "ink",
+     "some": false
+    },
+    {
+     "name": "Fuser Kit HP 110V-B5L35A, 220V-B5L36A",
+     "pct": 74,
+     "color": "other",
+     "kind": "part",
+     "some": false
+    },
+    {
+     "name": "Toner Collection Unit HP B5L37A",
+     "pct": null,
+     "color": "other",
+     "kind": "waste",
+     "some": true
+    }
+   ],
+   "trays": [
+    {
+     "name": "Tray 1",
+     "pct": 0,
+     "empty": true,
+     "some": false
+    },
+    {
+     "name": "Tray 2",
+     "pct": null,
+     "empty": false,
+     "some": true
+    }
+   ],
+   "messages": [
+    "Sleep mode on"
+   ],
+   "faults": [],
+   "web": {
+    "led": null,
+    "message": "Sleep mode on",
+    "reasons": [],
+    "sleeping": true
+   },
+   "read_at": 1797917330.8842013
+  },
+  {
+   "ip": "10.20.2.60",
+   "name": "Treasury FS-2100 dn",
+   "location": "Workshop",
+   "ownership": "Rental",
+   "checked_at": 1797917333.897815,
+   "online": true,
+   "status": "ok",
+   "model": "FS-2100DN",
+   "serial": "DEMOL8Z3WS",
+   "pages": 112589,
+   "activity": "Ready",
+   "console": "Sleeping.",
+   "supplies": [
+    {
+     "name": "TK-3100",
+     "pct": 65,
+     "color": "black",
+     "kind": "ink",
+     "some": false
+    },
+    {
+     "name": "Waste Toner Box",
+     "pct": null,
+     "color": "other",
+     "kind": "waste",
+     "some": true
+    }
+   ],
+   "trays": [
+    {
+     "name": "Tray 1",
+     "pct": 0,
+     "empty": true,
+     "some": false
+    },
+    {
+     "name": "Tray 2",
+     "pct": 30,
+     "empty": false,
+     "some": false
+    }
+   ],
+   "messages": [],
+   "faults": [],
+   "web": null,
+   "read_at": 1797917333.897815
+  },
+  {
+   "ip": "10.20.2.67",
+   "name": "Shipping HP LaserJet MFP M130nw",
+   "location": "Ground Floor",
+   "ownership": "",
+   "checked_at": 1797917319.843814,
+   "online": false,
+   "status": "offline",
+   "model": "",
+   "serial": "DEMOS6XS3C",
+   "pages": null,
+   "activity": "",
+   "console": "",
+   "supplies": [],
+   "trays": [],
+   "messages": [],
+   "faults": [
+    {
+     "key": "offline",
+     "type": "offline",
+     "severity": "critical",
+     "title": "البرنتر مش بترد خالص",
+     "explain": "البرنتر مش ظاهرة على الشبكة: يا مطفية، يا كابل الشبكة مفصول، يا الـ IP اتغيّر.",
+     "steps": [
+      "اتأكد إن البرنتر شغّالة ومتوصلة بالكهربا.",
+      "شوف كابل الشبكة ولمبة البورت في البرنتر وفي السويتش.",
+      "اطبع صفحة إعدادات الشبكة من البرنتر واتأكد إن الـ IP زي ما هو.",
+      "اطفيها 30 ثانية وشغّلها تاني."
+     ],
+     "detail": "",
+     "title_en": "Printer not responding",
+     "explain_en": "The printer is unreachable on the network: powered off, network cable unplugged, or its IP address changed.",
+     "steps_en": [
+      "Check that the printer is powered on.",
+      "Check the network cable and the link light on the printer and the switch.",
+      "Print the network configuration page and confirm the IP address is unchanged.",
+      "Power it off for 30 seconds, then back on."
+     ]
+    }
+   ],
+   "web": null
+  },
+  {
+   "ip": "10.20.2.74",
+   "name": "Training P-4035i MFP",
+   "location": "Ground Floor",
+   "ownership": "",
+   "checked_at": 1797917335.9049811,
+   "online": true,
+   "status": "error",
+   "model": "P-4035i MFP",
+   "serial": "DEMODVA7M3",
+   "pages": 8061,
+   "activity": "",
+   "console": "Non-genuine Toner. Press [Help].",
+   "supplies": [
+    {
+     "name": "Toner",
+     "pct": null,
+     "color": "black",
+     "kind": "ink",
+     "some": false
+    },
+    {
+     "name": "Waste Toner Box",
+     "pct": null,
+     "color": "other",
+     "kind": "waste",
+     "some": true
+    }
+   ],
+   "trays": [
+    {
+     "name": "Tray 1",
+     "pct": 0,
+     "empty": true,
+     "some": false
+    },
+    {
+     "name": "Tray 2",
+     "pct": 30,
+     "empty": false,
+     "some": false
+    }
+   ],
+   "messages": [],
+   "faults": [
+    {
+     "key": "nonGenuineToner",
+     "type": "nonGenuineToner",
+     "severity": "critical",
+     "title": "الحبر المتركّب مش أصلي",
+     "explain": "البرنتر شايفة إن خرطوشة الحبر غير أصلية، ومستنية حد يأكد على الشاشة.",
+     "steps": [
+      "دوس Help على شاشة البرنتر واتبع التعليمات اللي تظهر.",
+      "لو الرسالة فضلت: طلّع الخرطوشة وركّبها تاني، أو ركّب خرطوشة تانية.",
+      "لو البرنتر إيجار: بلّغ شركة الإيجار."
+     ],
+     "detail": "Non-genuine Toner. Press [Help].",
+     "title_en": "Non-genuine toner",
+     "explain_en": "The printer does not recognise the toner cartridge as genuine and is waiting for confirmation on its display.",
+     "steps_en": [
+      "Press Help on the printer display and follow the instructions.",
+      "If the message stays, remove and refit the cartridge, or try another one.",
+      "If the printer is rented, inform the rental company."
+     ],
+     "source": "web+snmp"
+    }
+   ],
+   "web": {
+    "led": 2,
+    "message": "Non-genuine Toner. Press [Help].",
+    "reasons": [
+     "Non-genuine Toner. Press [Help]."
+    ],
+    "sleeping": false
+   },
+   "read_at": 1797917335.9049811
+  },
+  {
+   "ip": "10.20.3.11",
+   "name": "Reception P-5035i MFP",
+   "location": "Office",
+   "ownership": "",
+   "checked_at": 1797917335.9067533,
+   "online": true,
+   "status": "ok",
+   "model": "P-5035i MFP",
+   "serial": "DEMO96P14D",
+   "pages": 106626,
+   "activity": "Ready",
+   "console": "Sleeping",
+   "supplies": [
+    {
+     "name": "T-KIT P-6030DN",
+     "pct": 86,
+     "color": "black",
+     "kind": "ink",
+     "some": false
+    },
+    {
+     "name": "Waste Toner Box",
+     "pct": null,
+     "color": "other",
+     "kind": "waste",
+     "some": true
+    }
+   ],
+   "trays": [
+    {
+     "name": "Tray 1",
+     "pct": 0,
+     "empty": true,
+     "some": false
+    },
+    {
+     "name": "Tray 2",
+     "pct": 30,
+     "empty": false,
+     "some": false
+    }
+   ],
+   "messages": [],
+   "faults": [],
+   "web": {
+    "led": 0,
+    "message": "Sleeping",
+    "reasons": [],
+    "sleeping": true
+   },
+   "read_at": 1797917335.9067533
+  },
+  {
+   "ip": "10.20.3.18",
+   "name": "Engineering RICOH Aficio MP C2051",
+   "location": "Ground Floor",
+   "ownership": "Rental",
+   "checked_at": 1797917336.910769,
+   "online": true,
+   "status": "error",
+   "model": "RICOH Aficio MP C2051",
+   "serial": "DEMO9GNPX7",
+   "pages": 230543,
+   "activity": "",
+   "console": "Paper Misfeed: Internal Path",
+   "supplies": [
+    {
+     "name": "Black Toner",
+     "pct": null,
+     "color": "black",
+     "kind": "ink",
+     "some": true
+    },
+    {
+     "name": "Waste Toner 1",
+     "pct": null,
+     "color": "other",
+     "kind": "waste",
+     "some": true
+    },
+    {
+     "name": "Cyan Toner",
+     "pct": null,
+     "color": "cyan",
+     "kind": "ink",
+     "some": true
+    },
+    {
+     "name": "Magenta Toner",
+     "pct": null,
+     "color": "magenta",
+     "kind": "ink",
+     "some": true
+    },
+    {
+     "name": "Yellow Toner",
+     "pct": null,
+     "color": "yellow",
+     "kind": "ink",
+     "some": true
+    },
+    {
+     "name": "Waste Toner 2",
+     "pct": null,
+     "color": "other",
+     "kind": "waste",
+     "some": true
+    }
+   ],
+   "trays": [
+    {
+     "name": "Tray 1",
+     "pct": null,
+     "empty": false,
+     "some": true
+    },
+    {
+     "name": "Tray 2",
+     "pct": null,
+     "empty": false,
+     "some": true
+    },
+    {
+     "name": "Bypass Tray",
+     "pct": 0,
+     "empty": true,
+     "some": false
+    }
+   ],
+   "messages": [
+    "Paper Misfeed: Internal Path {42001}"
+   ],
+   "faults": [
+    {
+     "key": "jammed",
+     "type": "jammed",
+     "severity": "critical",
+     "title": "ورق محشور",
+     "explain": "فيه ورقة محشورة جوه البرنتر.",
+     "steps": [
+      "افتح الأبواب اللي الشاشة بتشاور عليها واسحب الورقة بالراحة بإيديك الاتنين في اتجاه خروج الورق.",
+      "اتأكد إن مفيش قطع ورق صغيرة فاضلة جوه.",
+      "هوّي رزمة الورق ورجّعها الدرج مظبوطة، واقفل الأبواب.",
+      "لو بيتكرر: غيّر الورق (ممكن يكون رطب) أو بلّغ الصيانة عشان بكر السحب."
+     ],
+     "detail": "Paper Misfeed: Internal Path",
+     "title_en": "Paper jam",
+     "explain_en": "A sheet is jammed inside the printer.",
+     "steps_en": [
+      "Open the doors shown on the printer display and pull the sheet out gently with both hands, in the paper path direction.",
+      "Make sure no torn pieces are left inside.",
+      "Fan the paper stack, reload it squarely and close all doors.",
+      "If it keeps happening, change the paper (it may be damp) or call service to check the feed rollers."
+     ],
+     "source": "snmp"
+    }
+   ],
+   "web": null,
+   "read_at": 1797917336.910769
+  },
+  {
+   "ip": "10.20.3.25",
+   "name": "Workshop HP LaserJet M402n",
+   "location": "1st Floor",
+   "ownership": "",
+   "checked_at": 1797917337.9148834,
+   "online": true,
+   "status": "ok",
+   "model": "HP LaserJet M402n",
+   "serial": "DEMOYWXXK5",
+   "pages": 34787,
+   "activity": "Ready",
+   "console": "",
+   "supplies": [
+    {
+     "name": "Black Cartridge HP CF226A",
+     "pct": 30,
+     "color": "black",
+     "kind": "ink",
+     "some": false
+    }
+   ],
+   "trays": [
+    {
+     "name": "Tray 1",
+     "pct": null,
+     "empty": false,
+     "some": false
+    },
+    {
+     "name": "Tray 2",
+     "pct": null,
+     "empty": false,
+     "some": true
+    }
+   ],
+   "messages": [],
+   "faults": [],
+   "web": {
+    "led": 0,
+    "message": "",
+    "reasons": [],
+    "sleeping": true
+   },
+   "read_at": 1797917337.9148834
+  }
+ ],
+ "events": [
+  {
+   "id": 996,
+   "ip": "10.20.2.60",
+   "name": "Treasury FS-2100 dn",
+   "key": "Paper tray open",
+   "severity": "critical",
+   "title": "Paper tray open",
+   "title_en": "Paper tray open",
+   "started": 1797909788.5480697,
+   "ended": 1797910388.5480697,
+   "notified": 1797909818.5480697,
+   "closed": 1,
+   "unseen": 0
+  },
+  {
+   "id": 986,
+   "ip": "10.20.1.11",
+   "name": "Finance TA Triumph-Adler 4062i",
+   "key": "Toner low: Black (9%)",
+   "severity": "warning",
+   "title": "Toner low: Black (9%)",
+   "title_en": "Toner low: Black (9%)",
+   "started": 1797909554.5480697,
+   "ended": null,
+   "notified": 1797909584.5480697,
+   "closed": 0,
+   "unseen": 0
+  },
+  {
+   "id": 997,
+   "ip": "10.20.2.18",
+   "name": "Security P-4531DN",
+   "key": "Printer not responding",
+   "severity": "critical",
+   "title": "Printer not responding",
+   "title_en": "Printer not responding",
+   "started": 1797878447.5480697,
+   "ended": 1797883847.5480697,
+   "notified": 1797878477.5480697,
+   "closed": 1,
+   "unseen": 0
+  },
+  {
+   "id": 999,
+   "ip": "10.20.3.25",
+   "name": "Workshop HP LaserJet M402n",
+   "key": "Cover open",
+   "severity": "critical",
+   "title": "Cover open",
+   "title_en": "Cover open",
+   "started": 1797874557.5480697,
+   "ended": 1797874797.5480697,
+   "notified": 1797874587.5480697,
+   "closed": 1,
+   "unseen": 0
+  },
+  {
+   "id": 993,
+   "ip": "10.20.2.18",
+   "name": "Security P-4531DN",
+   "key": "Printer not responding",
+   "severity": "critical",
+   "title": "Printer not responding",
+   "title_en": "Printer not responding",
+   "started": 1797873088.5480697,
+   "ended": 1797878488.5480697,
+   "notified": 1797873118.5480697,
+   "closed": 1,
+   "unseen": 0
+  },
+  {
+   "id": 980,
+   "ip": "10.20.2.11",
+   "name": "Logistics P-5032DN",
+   "key": "Paper jam",
+   "severity": "critical",
+   "title": "Paper jam",
+   "title_en": "Paper jam",
+   "started": 1797863302.5480697,
+   "ended": 1797864802.5480697,
+   "notified": 1797863332.5480697,
+   "closed": 1,
+   "unseen": 0
+  },
+  {
+   "id": 998,
+   "ip": "10.20.1.11",
+   "name": "Finance TA Triumph-Adler 4062i",
+   "key": "Printer not responding",
+   "severity": "critical",
+   "title": "Printer not responding",
+   "title_en": "Printer not responding",
+   "started": 1797863082.5480697,
+   "ended": 1797868482.5480697,
+   "notified": 1797863112.5480697,
+   "closed": 1,
+   "unseen": 0
+  },
+  {
+   "id": 982,
+   "ip": "10.20.1.25",
+   "name": "IT HP OfficeJet Pro 8023",
+   "key": "Toner low: Black (9%)",
+   "severity": "warning",
+   "title": "Toner low: Black (9%)",
+   "title_en": "Toner low: Black (9%)",
+   "started": 1797859085.5480697,
+   "ended": null,
+   "notified": 1797859115.5480697,
+   "closed": 0,
+   "unseen": 0
+  },
+  {
+   "id": 988,
+   "ip": "10.20.2.25",
+   "name": "Planning Kyocera P-5032DN",
+   "key": "Waste toner box nearly full",
+   "severity": "warning",
+   "title": "Waste toner box nearly full",
+   "title_en": "Waste toner box nearly full",
+   "started": 1797857439.5480697,
+   "ended": 1797897439.5480697,
+   "notified": 1797857469.5480697,
+   "closed": 1,
+   "unseen": 0
+  },
+  {
+   "id": 989,
+   "ip": "10.20.1.53",
+   "name": "Production 4062i",
+   "key": "Waste toner box nearly full",
+   "severity": "warning",
+   "title": "Waste toner box nearly full",
+   "title_en": "Waste toner box nearly full",
+   "started": 1797854123.5480697,
+   "ended": 1797894123.5480697,
+   "notified": 1797854153.5480697,
+   "closed": 1,
+   "unseen": 0
+  },
+  {
+   "id": 994,
+   "ip": "10.20.1.25",
+   "name": "IT HP OfficeJet Pro 8023",
+   "key": "Paper tray open",
+   "severity": "critical",
+   "title": "Paper tray open",
+   "title_en": "Paper tray open",
+   "started": 1797848428.5480697,
+   "ended": 1797849028.5480697,
+   "notified": 1797848458.5480697,
+   "closed": 1,
+   "unseen": 0
+  },
+  {
+   "id": 1000,
+   "ip": "10.20.2.11",
+   "name": "Logistics P-5032DN",
+   "key": "Paper tray open",
+   "severity": "critical",
+   "title": "Paper tray open",
+   "title_en": "Paper tray open",
+   "started": 1797847473.5480697,
+   "ended": 1797848073.5480697,
+   "notified": 1797847503.5480697,
+   "closed": 1,
+   "unseen": 0
+  },
+  {
+   "id": 995,
+   "ip": "10.20.2.53",
+   "name": "R&D HP LaserJet Managed M553m",
+   "key": "Waste toner box nearly full",
+   "severity": "warning",
+   "title": "Waste toner box nearly full",
+   "title_en": "Waste toner box nearly full",
+   "started": 1797838735.5480697,
+   "ended": 1797878735.5480697,
+   "notified": 1797838765.5480697,
+   "closed": 1,
+   "unseen": 0
+  },
+  {
+   "id": 991,
+   "ip": "10.20.2.53",
+   "name": "R&D HP LaserJet Managed M553m",
+   "key": "Printer not responding",
+   "severity": "critical",
+   "title": "Printer not responding",
+   "title_en": "Printer not responding",
+   "started": 1797830458.5480697,
+   "ended": 1797835858.5480697,
+   "notified": 1797830488.5480697,
+   "closed": 1,
+   "unseen": 0
+  },
+  {
+   "id": 983,
+   "ip": "10.20.2.39",
+   "name": "Stores P-4035i MFP",
+   "key": "Toner low: Black (9%)",
+   "severity": "warning",
+   "title": "Toner low: Black (9%)",
+   "title_en": "Toner low: Black (9%)",
+   "started": 1797825253.5480697,
+   "ended": 1797911253.5480697,
+   "notified": 1797825283.5480697,
+   "closed": 1,
+   "unseen": 0
+  },
+  {
+   "id": 981,
+   "ip": "10.20.1.60",
+   "name": "Maintenance Triumph-Adler P-4532DN",
+   "key": "Out of paper",
+   "severity": "critical",
+   "title": "Out of paper",
+   "title_en": "Out of paper",
+   "started": 1797793649.5480697,
+   "ended": 1797797249.5480697,
+   "notified": 1797793679.5480697,
+   "closed": 1,
+   "unseen": 0
+  },
+  {
+   "id": 985,
+   "ip": "10.20.1.67",
+   "name": "Sales HP OfficeJet Pro 9010",
+   "key": "Waste toner box nearly full",
+   "severity": "warning",
+   "title": "Waste toner box nearly full",
+   "title_en": "Waste toner box nearly full",
+   "started": 1797793083.5480697,
+   "ended": 1797833083.5480697,
+   "notified": 1797793113.5480697,
+   "closed": 1,
+   "unseen": 0
+  },
+  {
+   "id": 978,
+   "ip": "10.20.1.11",
+   "name": "Finance TA Triumph-Adler 4062i",
+   "key": "Waste toner box nearly full",
+   "severity": "warning",
+   "title": "Waste toner box nearly full",
+   "title_en": "Waste toner box nearly full",
+   "started": 1797791186.5480697,
+   "ended": 1797831186.5480697,
+   "notified": 1797791216.5480697,
+   "closed": 1,
+   "unseen": 0
+  },
+  {
+   "id": 987,
+   "ip": "10.20.2.53",
+   "name": "R&D HP LaserJet Managed M553m",
+   "key": "Paper jam",
+   "severity": "critical",
+   "title": "Paper jam",
+   "title_en": "Paper jam",
+   "started": 1797787698.5480697,
+   "ended": 1797789198.5480697,
+   "notified": 1797787728.5480697,
+   "closed": 1,
+   "unseen": 0
+  },
+  {
+   "id": 992,
+   "ip": "10.20.1.60",
+   "name": "Maintenance Triumph-Adler P-4532DN",
+   "key": "Toner low: Black (9%)",
+   "severity": "warning",
+   "title": "Toner low: Black (9%)",
+   "title_en": "Toner low: Black (9%)",
+   "started": 1797777262.5480697,
+   "ended": 1797863262.5480697,
+   "notified": 1797777292.5480697,
+   "closed": 1,
+   "unseen": 0
+  },
+  {
+   "id": 984,
+   "ip": "10.20.1.53",
+   "name": "Production 4062i",
+   "key": "Toner low: Black (9%)",
+   "severity": "warning",
+   "title": "Toner low: Black (9%)",
+   "title_en": "Toner low: Black (9%)",
+   "started": 1797758244.5480697,
+   "ended": 1797844244.5480697,
+   "notified": 1797758274.5480697,
+   "closed": 1,
+   "unseen": 0
+  },
+  {
+   "id": 979,
+   "ip": "10.20.2.74",
+   "name": "Training P-4035i MFP",
+   "key": "Cover open",
+   "severity": "critical",
+   "title": "Cover open",
+   "title_en": "Cover open",
+   "started": 1797756901.5480697,
+   "ended": 1797757141.5480697,
+   "notified": 1797756931.5480697,
+   "closed": 1,
+   "unseen": 0
+  },
+  {
+   "id": 990,
+   "ip": "10.20.1.60",
+   "name": "Maintenance Triumph-Adler P-4532DN",
+   "key": "Paper tray open",
+   "severity": "critical",
+   "title": "Paper tray open",
+   "title_en": "Paper tray open",
+   "started": 1797756123.5480697,
+   "ended": 1797756723.5480697,
+   "notified": 1797756153.5480697,
+   "closed": 1,
+   "unseen": 0
+  },
+  {
+   "id": 977,
+   "ip": "10.20.2.18",
+   "name": "Security P-4531DN",
+   "key": "Paper tray open",
+   "severity": "critical",
+   "title": "Paper tray open",
+   "title_en": "Paper tray open",
+   "started": 1797748284.5480697,
+   "ended": 1797748884.5480697,
+   "notified": 1797748314.5480697,
+   "closed": 1,
+   "unseen": 0
+  }
+ ]
+}
